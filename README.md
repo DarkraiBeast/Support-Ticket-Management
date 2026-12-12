@@ -86,7 +86,7 @@ Update the connection string according to your SQL Server configuration.
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost,1433;Database=SupportTicket;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=SupportTicket;Trusted_Connection=True;TrustServerCertificate=True;"
   }
 }
 ```
@@ -136,7 +136,7 @@ https://localhost:<api-port>/swagger
 
 Use the actual HTTPS port displayed when the API starts.
 
-### 5. Run the React Frontend
+### 5. Run the React Frontend (VS Code)
 
 Open a terminal inside the Frontend directory.
 
