@@ -49,7 +49,7 @@ namespace SupportTicket.Tests
 
             await context.Database.EnsureDeletedAsync();
             await context.Database.EnsureCreatedAsync();
-            // Ensure roles exist.
+        
 
 
             foreach (var role in new[] { "User", "Admin" })
@@ -60,7 +60,7 @@ namespace SupportTicket.Tests
                 }
             }
 
-            // Create two users and one admin for this test.
+          
             var uniqueId = Guid.NewGuid().ToString("N");
 
             _userA = await CreateUser(
@@ -72,7 +72,7 @@ namespace SupportTicket.Tests
             _admin = await CreateUser(
                 userManager, $"admin_{uniqueId}@test.com", "Admin");
 
-            // Create tickets directly in the test database.
+         
             _userATicket = CreateTicket(_userA, "User A Open Ticket", "Open");
             _userBTicket = CreateTicket(_userB, "User B Open Ticket", "Open");
             _closedTicket = CreateTicket(_userA, "User A Closed Ticket", "Closed");
@@ -88,10 +88,7 @@ namespace SupportTicket.Tests
             _client.DefaultRequestHeaders.Authorization = null;
         }
 
-        private static async Task<ApplicationUser> CreateUser(
-            UserManager<ApplicationUser> userManager,
-            string email,
-            string role)
+        private static async Task<ApplicationUser> CreateUser(UserManager<ApplicationUser> userManager, string email, string role)
         {
             var user = new ApplicationUser
             {
@@ -120,10 +117,7 @@ namespace SupportTicket.Tests
             return user;
         }
 
-        private static Ticket CreateTicket(
-            ApplicationUser user,
-            string title,
-            string status)
+        private static Ticket CreateTicket(ApplicationUser user, string title, string status)
         {
             return new Ticket
             {

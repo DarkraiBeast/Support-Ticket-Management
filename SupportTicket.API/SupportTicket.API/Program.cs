@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using SupportTicket.API.Data;
+using SupportTicket.API.Helpers;
 using SupportTicket.API.Models;
 using SupportTicket.API.Services;
 using System.Diagnostics.Metrics;
@@ -66,7 +67,10 @@ builder.Services.AddAuthentication(options =>
 
 
 builder.Services.AddAuthorization();
+
+//dependency injection for JwtService and JwtHelper
 builder.Services.AddScoped<JwtService>();
+builder.Services.AddScoped<JwtHelper>();
 
 builder.Services.AddCors(options =>
 {

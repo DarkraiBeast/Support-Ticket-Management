@@ -9,6 +9,7 @@ using System.Data;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using SupportTicket.API.Helpers;
 
 namespace SupportTicket.API.Controllers
 {
@@ -19,12 +20,14 @@ namespace SupportTicket.API.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IConfiguration _configuration;
         private readonly JwtService _jwtService;
+        private readonly JwtHelper _jwtHelper;
 
-        public AuthController(UserManager<ApplicationUser> userManager, JwtService jwtService, IConfiguration configuration)
+        public AuthController(UserManager<ApplicationUser> userManager, JwtService jwtService, JwtHelper jwtHelper, IConfiguration configuration)
         {
             _userManager = userManager;
             _jwtService = jwtService;
             _configuration = configuration;
+            _jwtHelper = jwtHelper;
         }
 
         [HttpPost("register")]
@@ -81,7 +84,7 @@ namespace SupportTicket.API.Controllers
             if (role == null)
                 return Unauthorized(new { message = "User has no assigned role" });
 
-            var token = GenerateToken(user, roles);
+            var token = _jwtHelper.GenerateToken(user, roles);
 
             return Ok(new
             {
@@ -91,38 +94,6 @@ namespace SupportTicket.API.Controllers
                 userId = user.Id,
                 roles
             });
-        }
-
-        private string GenerateToken(ApplicationUser user,IList<string> roles)
-        {
-            var claims = new List<Claim>
-            {
-                new Claim(ClaimTypes.NameIdentifier, user.Id),
-                new Claim(ClaimTypes.Name, user.UserName!)
-            };
-
-            foreach (var role in roles)
-            {
-                claims.Add(new Claim("role", role));
-            }
-
-            var key = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(
-                    _configuration["Jwt:Key"]!
-                )
-            );
-
-            var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-
-            var token = new JwtSecurityToken(
-                issuer: _configuration["Jwt:Issuer"],
-                audience: _configuration["Jwt:Audience"],
-                claims: claims,
-                expires: DateTime.UtcNow.AddHours(1),
-                signingCredentials: credentials
-            );
-
-            return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
         [HttpGet("GetcurrentUser")]

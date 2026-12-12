@@ -20,14 +20,9 @@ namespace SupportTicket.API.Controllers
             _context = context;
         }
 
-        // GET: api/tickets?page=1&pageSize=10&status=Open
         [HttpGet]
         [Authorize(Roles = "User,Admin")]
-        public async Task<IActionResult> GetTickets(
-     string? status,
-     int page = 1,
-     int pageSize = 10,
-     bool mine = false)
+        public async Task<IActionResult> GetTickets(string? status, int page = 1, int pageSize = 10, bool mine = false)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -37,8 +32,7 @@ namespace SupportTicket.API.Controllers
             if (page < 1 || pageSize < 1 || pageSize > 100)
                 return BadRequest(new { message = "Invalid pagination values." });
 
-            // Dashboard: all tickets.
-            // My Tickets: only tickets created by the logged-in user.
+            
             IQueryable<Ticket> query = _context.Tickets;
 
             if (mine)
@@ -46,7 +40,7 @@ namespace SupportTicket.API.Controllers
                 query = query.Where(t => t.CreatedBy == userId);
             }
 
-            // Summary is calculated before applying the status filter.
+           
             var totalTickets = await query.CountAsync();
             var openTickets = await query.CountAsync(t => t.Status == "Open");
             var inProgressTickets = await query.CountAsync(t => t.Status == "InProgress");
@@ -66,10 +60,7 @@ namespace SupportTicket.API.Controllers
 
             var totalCount = await filteredQuery.CountAsync();
 
-            var items = await filteredQuery
-                .OrderByDescending(t => t.CreatedAt)
-                .Skip((page - 1) * pageSize)
-                .Take(pageSize)
+            var items = await filteredQuery.OrderByDescending(t => t.CreatedAt).Skip((page - 1) * pageSize).Take(pageSize)
                 .Select(t => new
                 {
                     t.Id,
@@ -99,14 +90,10 @@ namespace SupportTicket.API.Controllers
             });
         }
 
-        // GET: api/tickets/1
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetTicket(int id)
         {
-            var ticket = await _context.Tickets
-                .Include(t => t.Creator)
-                .AsNoTracking()
-                .FirstOrDefaultAsync(t => t.Id == id);
+            var ticket = await _context.Tickets.Include(t => t.Creator).AsNoTracking().FirstOrDefaultAsync(t => t.Id == id);
 
             if (ticket == null)
                 return NotFound(new { message = "Ticket not found." });
@@ -133,13 +120,12 @@ namespace SupportTicket.API.Controllers
             });
         }
 
-        // POST: api/tickets
+      
         [HttpPost]
         [Authorize(Roles = "User")]
         public async Task<IActionResult> CreateTicket([FromBody] CreateTicketRequest request)
         {
-            var userId = User.FindFirstValue(
-                ClaimTypes.NameIdentifier);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
@@ -159,24 +145,17 @@ namespace SupportTicket.API.Controllers
             _context.Tickets.Add(ticket);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(
-                nameof(GetTicket),
-                new { id = ticket.Id },
-                ticket);
+            return CreatedAtAction(nameof(GetTicket), new { id = ticket.Id }, ticket);
         }
 
-        // PUT: api/tickets/1
+       
         [HttpPut("{id:int}")]
         [Authorize(Roles = "User")]
-        public async Task<IActionResult> UpdateTicket(
-            int id,
-            [FromBody] UpdateTicketRequest request)
+        public async Task<IActionResult> UpdateTicket(int id, [FromBody] UpdateTicketRequest request)
         {
-            var userId = User.FindFirstValue(
-                ClaimTypes.NameIdentifier);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var ticket = await _context.Tickets
-                .FirstOrDefaultAsync(t => t.Id == id);
+            var ticket = await _context.Tickets.FirstOrDefaultAsync(t => t.Id == id);
 
             if (ticket == null || ticket.CreatedBy != userId)
                 return NotFound(new { message = "Ticket not found." });
@@ -201,15 +180,12 @@ namespace SupportTicket.API.Controllers
             });
         }
 
-        // PUT: api/tickets/1/status
+        
         [HttpPut("{id:int}/status")]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> UpdateTicketStatus(
-            int id,
-            [FromBody] UpdateTicketStatusRequest request)
+        public async Task<IActionResult> UpdateTicketStatus(int id, [FromBody] UpdateTicketStatusRequest request)
         {
-            var ticket = await _context.Tickets
-                .FirstOrDefaultAsync(t => t.Id == id);
+            var ticket = await _context.Tickets.FirstOrDefaultAsync(t => t.Id == id);
 
             if (ticket == null)
                 return NotFound(new { message = "Ticket not found." });
