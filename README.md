@@ -68,7 +68,7 @@ Install the following before running the application:
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/DarkraiBeast/Support-Ticket-Management.git
 ```
 
 Navigate to the project directory:
@@ -228,7 +228,7 @@ Use these demo credentials only in your local development environment.
 |---|---|---|
 | POST | `/api/auth/register` | Register a new user |
 | POST | `/api/auth/login` | Authenticate and receive JWT |
-| GET | `/api/auth/me` | Get current authenticated user |
+| GET | `/api/auth/GetcurrentUser` | Get current authenticated user |
 | GET | `/api/auth/admin-test` | Test Admin-only access |
 
 ### Tickets
@@ -260,7 +260,7 @@ Or use Test Explorer to run the Nunit tests
 
 ## Development Time
 
-Approximate development time: **15 hours**.
+Approximate development time: **12 hours**.
 
 ## Current Limitations
 
