@@ -247,6 +247,8 @@ To run tests:
 dotnet test
 ```
 
+Or use Test Explorer to run the Nunit tests
+
 ## Architecture Decisions
 
 - **Separate frontend and backend:** React handles the user interface, while ASP.NET Core Web API handles business logic and data processing.
@@ -258,7 +260,7 @@ dotnet test
 
 ## Development Time
 
-Approximate development time: **12 hours**.
+Approximate development time: **15 hours**.
 
 ## Current Limitations
 
