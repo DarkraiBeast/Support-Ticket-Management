@@ -220,6 +220,31 @@ dotnet user-secrets set "SeedAdmin:Password" "Admin@123456"
 
 Use these demo credentials only in your local development environment.
 
+## Application Screenshots
+
+### Login Page
+![Login Page]
+<img width="1919" height="990" alt="image" src="https://github.com/user-attachments/assets/2881d925-ffeb-4df0-82d3-8e049b619857" />
+
+
+### User Dashboard
+![User Dashboard]
+<img width="1919" height="991" alt="image" src="https://github.com/user-attachments/assets/985c43eb-4c91-4fae-b278-4c20b3cf666a" />
+
+### Admin Dashboard
+![Admin Dashboard]
+<img width="1919" height="982" alt="image" src="https://github.com/user-attachments/assets/191ededa-401c-4fde-a6f3-84762e3c9db5" />
+
+### Admin access to update tickets
+![Admin status change]
+<img width="1919" height="996" alt="image" src="https://github.com/user-attachments/assets/09c55c71-41af-48b2-b4bc-23de44c743e8" />
+
+### Create Ticket
+![Create Ticket]
+<img width="1919" height="997" alt="image" src="https://github.com/user-attachments/assets/3762c60a-5506-4cc9-a988-95de10d1bf5a" />
+
+
+
 ## API Endpoints
 
 ### Authentication
